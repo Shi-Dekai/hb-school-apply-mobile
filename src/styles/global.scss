@@ -1,0 +1,47 @@
+@import './reset.css';
+@import './vantOverride';
+
+.app {
+    min-height: 100vh;
+    font-family: PingFang SC-Regular;
+    font-size: $fontSizeContent;
+    color: $colorText1;
+    background-color: $colorPage;
+
+    [class*='-avatar'] {
+        > img {
+            width: 100%;
+        }
+    }
+
+    .normalFlexWithTabs,
+    .normalFlexWrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .normalFlexWithTabs > .van-tabs {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+
+        .van-tabs__content {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+
+            .van-tab__panel,
+            .van-tab__panel-wrapper {
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+            }
+        }
+    }
+
+    .customEmpty .van-empty__image {
+        width: 132px;
+        height: auto;
+    }
+}

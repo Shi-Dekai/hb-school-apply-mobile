@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>知识</title>
+    <defs>
+        <radialGradient cx="-17.3962446%" cy="123.654725%" fx="-17.3962446%" fy="123.654725%" r="134.666843%" gradientTransform="translate(-0.173962,1.236547),scale(0.909697,1.000000),rotate(-44.500601),translate(0.173962,-1.236547)" id="radialGradient-1">
+            <stop stop-color="#FFFFFF" offset="0%"></stop>
+            <stop stop-color="#00C7B7" offset="100%"></stop>
+        </radialGradient>
+    </defs>
+    <g id="页面-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="底部导航" transform="translate(-412.000000, -307.000000)" fill-rule="nonzero">
+            <g id="编组-29备份" transform="translate(57.000000, 289.000000)">
+                <g id="1.导航/菜单栏/选中备份-4" transform="translate(250.000000, 0.000000)">
+                    <g id="知识" transform="translate(105.000000, 18.000000)">
+                        <rect id="矩形" fill="#000000" opacity="0" x="0" y="0" width="40" height="40"></rect>
+                        <g id="编组-23" transform="translate(0.672569, 3.079760)">
+                            <path d="M15.9648604,1.47976918 L1.15800429,17.7449228 C-0.0745198006,19.0988357 -0.350213147,21.0559576 0.461355245,22.6903709 L5.41476149,32.6660092 C6.17399102,34.1950175 7.74877357,35.164193 9.47398114,35.164193 L29.1808809,35.164193 C30.9060885,35.164193 32.480871,34.1950175 33.2401005,32.6660092 L38.1935068,22.6903709 C39.0050752,21.0559576 38.7293818,19.0988357 37.4968577,17.7449228 L22.6900016,1.47976918 C22.5823914,1.36156065 22.4684593,1.24911096 22.3486925,1.14290089 C20.491596,-0.503985251 17.633457,-0.353164181 15.9648604,1.47976918 Z" id="多边形" fill="url(#radialGradient-1)" transform="translate(19.327431, 17.582097) scale(1, -1) translate(-19.327431, -17.582097) "></path>
+                            <line x1="24.327431" y1="12.7520697" x2="14.327431" y2="12.7520697" id="路径-2" stroke="#FFFFFF" stroke-width="3.33333333"></line>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

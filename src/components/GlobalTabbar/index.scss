@@ -1,0 +1,11 @@
+.van-tabbar {
+    --van-tabbar-height: 50px;
+    --van-tabbar-item-imageIcon-size: 17px;
+    --van-tabbar-item-font-size: var(--font-size-footnote);
+    --van-tabbar-item-text-color: var(--color-text-3);
+    --van-tabbar-item-icon-size: var(--van-tabbar-item-imageIcon-size);
+
+    .van-tabbar-item__icon > img {
+        width: var(--van-tabbar-item-imageIcon-size);
+    }
+}
