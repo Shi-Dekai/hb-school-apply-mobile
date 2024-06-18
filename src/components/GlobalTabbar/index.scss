@@ -6,6 +6,7 @@
     --van-tabbar-item-icon-size: var(--van-tabbar-item-imageIcon-size);
 
     .van-tabbar-item__icon > img {
-        width: var(--van-tabbar-item-imageIcon-size);
+        width: 22px;
+        height: 22px;
     }
 }

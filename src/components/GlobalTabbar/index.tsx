@@ -20,14 +20,16 @@ export default defineComponent({
                 <GupoTabbar modelValue={active.value} ref={$tabbar}>
                     {[
                         { name: 'Home', title: '首页' },
-                        // { name: 'Knowledge', title: '知识' },
-                        { name: 'User', title: '我的' },
+                        { name: 'StudentManage', title: '学生管理' },
                     ].map((item, index) => (
                         <GupoTabbarItem to={{ name: item.name }} name={item.name} key={index}>
                             {{
                                 default: () => item.title,
                                 icon: (props: { active: boolean }) => (
-                                    <img alt={''} src={getImageUrl(`tabbar/${item.name.toLowerCase()}${props.active ? '_active' : ''}.svg`)} />
+                                    <img
+                                        alt={''}
+                                        src={getImageUrl(`tabbar/${item.name[0].toLowerCase() + item.name.slice(1)}${props.active ? '_active' : ''}.svg`)}
+                                    />
                                 ),
                             }}
                         </GupoTabbarItem>
