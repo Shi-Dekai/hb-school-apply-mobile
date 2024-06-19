@@ -1,0 +1,64 @@
+.home {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    &-header {
+        position: relative;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: $space6 $space5 64px $space6;
+        color: #fff;
+        background-image: url('../../assets/images/home-header-bg.png');
+        background-repeat: no-repeat;
+        background-size: cover;
+
+        &-left {
+            &-top {
+                margin-bottom: $space3;
+                font-size: $fontSizeSubTitle;
+                font-weight: 600;
+                line-height: 22px;
+
+                & > :last-child {
+                    font-size: $fontSizeHeadline;
+                }
+            }
+
+            &-bottom {
+                > span {
+                    font-weight: 600;
+                    color: #fe9e30;
+                }
+            }
+        }
+    }
+
+    &-main {
+        position: relative;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        margin-top: -42px;
+
+        .van-tabs {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            height: 100%;
+
+            &__nav {
+                border-radius: 15px 15px 0 0;
+            }
+
+            &__content {
+                flex: 1;
+                height: 100%;
+                background-color: #fff;
+            }
+        }
+    }
+}

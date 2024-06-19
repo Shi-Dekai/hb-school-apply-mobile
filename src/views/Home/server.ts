@@ -1,0 +1,39 @@
+import { request } from '@src/utils/request';
+
+export interface LeaveRecordItem {
+    id: number;
+    student_id: number;
+    leave_at: LeaveAt;
+    student: Student;
+    leave_type: number;
+    leave_type_str: string;
+    leave_duration: string;
+    leave_duration_str: string;
+    return_at_str: string;
+    status: number;
+    status_str: string;
+    reject_reason: string;
+    audit_remark: string;
+    submitted_at: string;
+    audited_at: string;
+    audit_user: string;
+}
+
+export interface LeaveAt {
+    start: string;
+    end: string;
+}
+
+export interface Student {
+    name: string;
+    gender: string;
+    age: number;
+}
+
+export const getLeaveRecord = (params: { leave_type?: number; status: number }) =>
+    request<{ list: LeaveRecordItem[]; paginate: { total: number } }>({
+        url: '/api/parent/leave-approval-order/list',
+        method: 'get',
+        params,
+        multiple: true,
+    });

@@ -1,0 +1,76 @@
+.homeList {
+    .globalList-main {
+        & > :not(& > :first-child) {
+            margin-top: 10px;
+        }
+    }
+
+    .homeListItem {
+        margin: 10px $space4 0 $space4;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 1px 2px 5px 0 rgba(69, 69, 69, 0.16);
+
+        &-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px;
+            background-color: rgba(57, 104, 254, 0.06);
+            border-radius: 10px 10px 0 0;
+
+            &-left {
+                display: flex;
+                align-items: center;
+                font-size: $fontSizeTips;
+
+                & > :first-child {
+                    width: 6em;
+                    font-size: $fontSizeContent;
+                    font-weight: 500;
+                    color: #333;
+                }
+            }
+
+            &-right {
+                .countDown {
+                    color: #fe9e30;
+                }
+            }
+        }
+
+        &-main {
+            padding: 16px 8px 16px 14px;
+
+            &-row {
+                display: flex;
+
+                &:not(:first-child) {
+                    margin-top: 14px;
+                }
+
+                > label {
+                    width: 6em;
+                    color: #878791;
+                }
+
+                &-value {
+                    font-weight: 400;
+                    color: #1c1c1c;
+                }
+            }
+        }
+
+        &-footer {
+            display: flex;
+            justify-content: center;
+            border-top: 1px solid rgba(232, 232, 235, 0.87);
+
+            &-bottom {
+                padding: 14px;
+                font-weight: 500;
+                color: #3968fe;
+            }
+        }
+    }
+}

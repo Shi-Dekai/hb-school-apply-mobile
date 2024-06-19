@@ -1,0 +1,62 @@
+import { GlobalList } from '@src/components/GlobalList';
+import { defineComponent } from 'vue';
+import * as api from '@src/views/Home/server';
+import './style.scss';
+import { LEAVE_STATUS } from '../../dict';
+
+type PropsTpye = {
+    status: number;
+};
+
+export default defineComponent(
+    (props: PropsTpye) => {
+        return () => (
+            <section class='homeList'>
+                <GlobalList
+                    request={() => api.getLeaveRecord({ status: props.status })}
+                    listItem={({ item }) => (
+                        <section class='homeListItem'>
+                            <div class='homeListItem-header'>
+                                <div class={'homeListItem-header-left'}>
+                                    <div>{item.student.name}</div>
+                                    <span>{item.student.gender}</span>
+                                    <span class={'g-ml-[8px]'}>{item.student.age}岁</span>
+                                </div>
+                                {props.status === LEAVE_STATUS.LEAVEING && (
+                                    <div class='homeListItem-header-right'>
+                                        <span class={'countDown'}>{item.leave_duration_str}</span>
+                                    </div>
+                                )}
+                            </div>
+                            <div class='homeListItem-main'>
+                                <div class='homeListItem-main-row'>
+                                    <label>请假时间：</label>
+                                    <div>
+                                        {item.leave_at.start} - {item.leave_at.end}
+                                    </div>
+                                </div>
+                                <div class='homeListItem-main-row'>
+                                    <label>请假类型：</label>
+                                    <div>{item.leave_type_str}</div>
+                                </div>
+                                {props.status === LEAVE_STATUS.ENDED && (
+                                    <div class='homeListItem-main-row'>
+                                        <label>返校时间：</label>
+                                        <div>{item.return_at_str}</div>
+                                    </div>
+                                )}
+                                {props.status === LEAVE_STATUS.FAILED && (
+                                    <div class='homeListItem-main-row'>
+                                        <label>拒绝原因：</label>
+                                        <div>{item.reject_reason}</div>
+                                    </div>
+                                )}
+                            </div>
+                        </section>
+                    )}
+                />
+            </section>
+        );
+    },
+    { name: 'HomeList', props: ['status'] }
+);
