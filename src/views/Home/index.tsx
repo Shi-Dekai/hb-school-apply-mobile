@@ -4,9 +4,11 @@ import './style.scss';
 import { BottomButton } from '@src/components/BottomButton';
 import HomeList from './components/HomeList';
 import * as api from '@src/views/Home/server';
+import { useRouter } from 'vue-router';
 
 export default defineComponent(
     () => {
+        const router = useRouter();
         const active = ref(0);
         const tabs = ref([
             { title: '请假中', status: 2, count: 0 },
@@ -44,7 +46,7 @@ export default defineComponent(
                         ))}
                     </GupoTabs>
                 </div>
-                <BottomButton buttons={[{ text: '请假申请' }]} />
+                <BottomButton buttons={[{ text: '请假申请', onClick: () => router.push({ name: 'LeaveApply' }) }]} />
             </section>
         );
     },

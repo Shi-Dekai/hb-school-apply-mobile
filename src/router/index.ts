@@ -3,6 +3,7 @@ import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-rou
 const routes: RouteRecordRaw[] = [
     { path: '/', redirect: '/home' },
     { path: '/home', name: 'Home', meta: { title: '首页', tabBar: true }, component: () => import('@src/views/Home') },
+    { path: '/leave-apply', name: 'LeaveApply', meta: { title: '请假申请' }, component: () => import('@src/views/LeaveApply') },
     { path: '/user', name: 'User', meta: { title: '我的', tabBar: true }, component: () => import('@src/views/User/index.vue') },
     { path: '/error', name: 'Error', meta: { title: '出错了' }, component: () => import('@src/views/Auth/Error.vue') },
     { path: '/auth', name: 'Auth', meta: { title: '加载中' }, component: () => import('@src/views/Auth/index.vue') },

@@ -1,0 +1,329 @@
+import { BottomButton } from '@src/components/BottomButton';
+import { GupoCalendar, GupoCellGroup, GupoCheckbox, GupoCheckboxGroup, GupoField, GupoForm, GupoPicker } from '@src/components/UI';
+import { showNotify } from 'vant';
+import { usePopup } from '@src/hooks/usePopup';
+import { computed, defineComponent, onMounted, ref } from 'vue';
+import ButtonSelect from '@src/components/ButtonSelect';
+import * as api from './server';
+import './style.scss';
+import dayjs from 'dayjs';
+import { closeToast, showLoadingToast, showSuccessToast } from '@src/utils/toast';
+import { useRouter } from 'vue-router';
+
+export default defineComponent(
+    () => {
+        const { Popup: StudentPopup, closePopup: closeStudentPopup, showPopup: showStudentPopup } = usePopup();
+        const { Popup: DiseasePopup, showPopup: showDiseasePopup } = usePopup();
+        const router = useRouter();
+        const $form = ref();
+        const startDateVisible = ref(false);
+        const endDateVisible = ref(false);
+        const studentList = ref<api.student[]>([]);
+        const diseasesList = ref<api.DiagnosedDisease[]>([]);
+        const symptomsList = ref<{ value: string; text: string }[]>([]);
+        const formData = ref<Partial<api.LeaveApply>>({
+            leave_type: 1,
+            symptoms_codes: [],
+            symptoms: [],
+            diagnosed_diseases_ids: [],
+            diagnosed_diseases: [],
+        });
+        const diagnosed_diseases_names = computed(() => formData.value.diagnosed_diseases?.map(item => item.disease_name).join('、'));
+        const getStudentList = async () => {
+            const { data } = await api.getStudentList();
+            studentList.value = data.map(item => ({ ...item, base_info: item.name + ` (${item.gender_str}，${item.age}岁)` }));
+        };
+        const getDiseasesList = async () => {
+            const { data } = await api.getDiseasesList();
+            diseasesList.value = data.diseases.map(item => ({ ...item, disease_type: item.disease_type.toString() }));
+        };
+        const getSymptomsList = async () => {
+            const { data } = await api.getSymptomsList();
+            symptomsList.value = data.symptoms.map(item => ({ text: item.name, value: item.code }));
+        };
+        const submit = async () => {
+            console.log(formData.value);
+            await $form.value?.validate();
+            showLoadingToast();
+            const { data } = await api.submitLeaveApply(formData.value).finally(() => closeToast());
+            showSuccessToast('请假申请提交成功');
+            router.back();
+            console.log(data);
+        };
+        onMounted(() => {
+            getStudentList();
+            getDiseasesList();
+            getSymptomsList();
+        });
+        return () => (
+            <section class={'leaveApply'}>
+                <main class='leaveApply-main'>
+                    <GupoForm ref={$form} colon>
+                        <GupoCellGroup inset>
+                            <GupoField
+                                v-model={formData.value.student_name}
+                                name='student_name'
+                                label='请假人'
+                                required
+                                placeholder='请选择请假人'
+                                is-link
+                                readonly
+                                onClick={() => showStudentPopup()}
+                                rules={[{ required: true, message: '请选择请假人' }]}
+                            />
+                            <GupoField
+                                name='leave_type'
+                                label='请假类型'
+                                required
+                                placeholder='请选择请假类型'
+                                readonly
+                                rules={[{ message: '请选择请假类型', validator: () => !!formData.value.leave_type }]}
+                            >
+                                {{
+                                    input: () => (
+                                        <ButtonSelect
+                                            modelValue={formData.value.leave_type}
+                                            onUpdate:modelValue={(e: number) => {
+                                                formData.value.leave_type = e;
+                                                if (formData.value.leave_type === 1) {
+                                                    formData.value.leave_reason = undefined;
+                                                } else {
+                                                    formData.value.symptoms_codes = [];
+                                                    formData.value.symptoms = [];
+                                                    formData.value.diagnosed_diseases_ids = [];
+                                                    formData.value.diagnosed_diseases = [];
+                                                }
+                                            }}
+                                            options={[
+                                                { text: '病假', value: 1 },
+                                                { text: '事假', value: 2 },
+                                            ]}
+                                        />
+                                    ),
+                                }}
+                            </GupoField>
+                            {formData.value.leave_type === 1 && (
+                                <>
+                                    <GupoField
+                                        name='symptoms_codes'
+                                        label='当事人出现的症状表现'
+                                        required
+                                        placeholder='请选择症状表现'
+                                        readonly
+                                        rules={[{ message: '请选择症状表现', validator: () => !!formData.value.symptoms_codes?.length }]}
+                                        labelWidth={'12em'}
+                                        class={'g-flex-col'}
+                                    >
+                                        {{
+                                            input: () => (
+                                                <ButtonSelect
+                                                    modelValue={formData.value.symptoms_codes}
+                                                    multiple={true}
+                                                    onUpdate:modelValue={({
+                                                        values,
+                                                        options,
+                                                    }: {
+                                                        values: string[];
+                                                        options: { text: string; value: string }[];
+                                                    }) => {
+                                                        formData.value.symptoms_codes = values;
+                                                        formData.value.symptoms = options.map(item => ({ name: item.text, code: item.value }));
+                                                    }}
+                                                    options={symptomsList.value}
+                                                    class={'g-mt-[8px]'}
+                                                />
+                                            ),
+                                        }}
+                                    </GupoField>
+                                    <GupoField
+                                        modelValue={diagnosed_diseases_names.value}
+                                        name='diagnosed_diseases_names'
+                                        label='医院确诊疾病(如有)'
+                                        labelWidth={'10em'}
+                                        placeholder='请选择医院确诊疾病'
+                                        is-link
+                                        readonly
+                                        onClick={() => showDiseasePopup()}
+                                    />
+                                </>
+                            )}
+                            <GupoField
+                                v-model={formData.value.leave_at_start}
+                                name='leave_at_start'
+                                label='请假开始日期'
+                                labelWidth={'7em'}
+                                required
+                                placeholder='请选择请假开始日期'
+                                is-link
+                                readonly
+                                onClick={() => (startDateVisible.value = true)}
+                                rules={[{ required: true, message: '请选择请假开始日期' }]}
+                            />
+                            <GupoField
+                                name='leave_at_start_period'
+                                label='请假开始时间'
+                                labelWidth={'7em'}
+                                required
+                                readonly
+                                rules={[{ message: '请选择请假开始时间', validator: () => !!formData.value.leave_at_start_period }]}
+                            >
+                                {{
+                                    input: () => (
+                                        <ButtonSelect
+                                            modelValue={formData.value.leave_at_start_period}
+                                            onUpdate:modelValue={(e: number) => {
+                                                formData.value.leave_at_start_period = e;
+                                                formData.value.leave_at_end_period = undefined;
+                                            }}
+                                            options={[
+                                                { text: '上午', value: 1 },
+                                                { text: '下午', value: 2 },
+                                            ]}
+                                        />
+                                    ),
+                                }}
+                            </GupoField>
+                            <GupoField
+                                v-model={formData.value.leave_at_end}
+                                name='leave_at_end'
+                                label='请假结束日期'
+                                labelWidth={'7em'}
+                                required
+                                placeholder='请选择请假结束日期'
+                                is-link
+                                readonly
+                                onClick={() => {
+                                    if (!(formData.value.leave_at_start && formData.value.leave_at_start_period))
+                                        return showNotify({ type: 'warning', message: '请先选择开始日期及时间' });
+                                    endDateVisible.value = true;
+                                }}
+                                rules={[{ required: true, message: '请选择请假结束日期' }]}
+                            />
+                            <GupoField
+                                name='leave_at_end_period'
+                                label='请假结束时间'
+                                labelWidth={'7em'}
+                                required
+                                readonly
+                                rules={[{ message: '请选择请假结束时间', validator: () => !!formData.value.leave_at_end_period }]}
+                            >
+                                {{
+                                    input: () => (
+                                        <ButtonSelect
+                                            modelValue={formData.value.leave_at_end_period}
+                                            onUpdate:modelValue={(e: number) => {
+                                                if (!(formData.value.leave_at_start && formData.value.leave_at_start_period))
+                                                    return showNotify({ type: 'warning', message: '请先选择开始日期及时间' });
+                                                if (
+                                                    e === 1 &&
+                                                    formData.value.leave_at_start_period === 2 &&
+                                                    formData.value.leave_at_start === formData.value.leave_at_end
+                                                )
+                                                    return showNotify({ type: 'warning', message: '结束时间不能早于开始时间' });
+                                                formData.value.leave_at_end_period = e;
+                                            }}
+                                            options={[
+                                                { text: '上午', value: 1 },
+                                                { text: '下午', value: 2 },
+                                            ]}
+                                        />
+                                    ),
+                                }}
+                            </GupoField>
+                            {formData.value.leave_type === 2 && (
+                                <GupoField
+                                    v-model={formData.value.leave_reason}
+                                    name='leave_reason'
+                                    label='事假原因'
+                                    required
+                                    placeholder='请描述请假原因'
+                                    type='textarea'
+                                    rows='4'
+                                    autosize
+                                    maxlength='100'
+                                    show-word-limit
+                                    rules={[{ required: true, message: '请描述请假原因' }]}
+                                />
+                            )}
+                            <GupoField
+                                v-model={formData.value.contact_phone}
+                                name='contact_phone'
+                                label='家长联系方式'
+                                labelWidth={'7em'}
+                                required
+                                placeholder='请输入家长联系方式'
+                                rules={[{ required: true, message: '请输入家长联系方式' }]}
+                            />
+                            <GupoField
+                                v-model={formData.value.remark}
+                                name='remark'
+                                label='备注'
+                                placeholder='请输入备注'
+                                type='textarea'
+                                rows='4'
+                                autosize
+                                maxlength='200'
+                                show-word-limit
+                            />
+                        </GupoCellGroup>
+                    </GupoForm>
+                </main>
+                <BottomButton buttons={[{ text: '立即申请', onClick: () => submit() }]} />
+                <StudentPopup position='bottom'>
+                    <GupoPicker
+                        columns-field-names={{ text: 'base_info', value: 'id' }}
+                        columns={studentList.value}
+                        onConfirm={({ selectedOptions }) => {
+                            formData.value.student_id = selectedOptions[0]?.id;
+                            formData.value.student_name = selectedOptions[0]?.base_info;
+                            closeStudentPopup();
+                        }}
+                        onCancel={() => closeStudentPopup()}
+                    />
+                    <p class={'g-text-center g-color-[#878791] g-pb-[20px]'}>提示：仅展示萧山区学生信息</p>
+                </StudentPopup>
+                <DiseasePopup position='bottom' closeable class={'g-h-[50%] g-overflow-hidden'}>
+                    <GupoCheckboxGroup
+                        v-model={formData.value.diagnosed_diseases_ids}
+                        class={'g-h-[100%] g-pt-[40px] g-pb-[20px] g-overflow-hidden'}
+                        onChange={(ids: number[]) => {
+                            formData.value.diagnosed_diseases = diseasesList.value.filter((v: api.DiagnosedDisease) =>
+                                formData.value.diagnosed_diseases_ids?.includes(v.id)
+                            );
+                        }}
+                    >
+                        <div class={'g-h-[100%] g-overflow-auto g-pl-[30%]'}>
+                            {diseasesList.value.map(item => (
+                                <GupoCheckbox name={item.id} key={item.id} class={'g-mb-[8px]'}>
+                                    {item.disease_name}
+                                </GupoCheckbox>
+                            ))}
+                        </div>
+                    </GupoCheckboxGroup>
+                </DiseasePopup>
+                <GupoCalendar
+                    v-model:show={startDateVisible.value}
+                    max-date={new Date(dayjs().add(3, 'month').format('YYYY-MMM-DD'))}
+                    show-confirm={false}
+                    onConfirm={date => {
+                        startDateVisible.value = false;
+                        formData.value.leave_at_start = dayjs(date).format('YYYY-MM-DD');
+                        formData.value.leave_at_end = undefined;
+                        formData.value.leave_at_end_period = undefined;
+                    }}
+                />
+                <GupoCalendar
+                    v-model:show={endDateVisible.value}
+                    min-date={new Date(dayjs(formData.value.leave_at_start).format('YYYY-MMM-DD'))}
+                    max-date={new Date(dayjs().add(3, 'month').format('YYYY-MMM-DD'))}
+                    show-confirm={false}
+                    onConfirm={date => {
+                        endDateVisible.value = false;
+                        formData.value.leave_at_end = dayjs(date).format('YYYY-MM-DD');
+                    }}
+                />
+            </section>
+        );
+    },
+    { name: 'LeaveApply' }
+);
