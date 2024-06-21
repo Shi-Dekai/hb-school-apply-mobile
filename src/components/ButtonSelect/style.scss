@@ -1,0 +1,30 @@
+.buttonSelect {
+    display: flex;
+    flex-wrap: wrap;
+
+    &-item {
+        position: relative;
+        padding: calc($space2 - 1px) calc($space4 + 1px);
+        margin: 0 $space3 $space2 0;
+        line-height: 1;
+        color: #878791;
+        border: 1px solid #878791;
+        border-radius: 5px;
+
+        &.active {
+            color: #fff;
+            background-color: $colorMaster;
+            border: 1px solid $colorMaster;
+        }
+
+        &.multipleActive {
+            border: 1px solid $colorMaster;
+        }
+
+        &-checked {
+            position: absolute;
+            top: -2px;
+            right: -1px;
+        }
+    }
+}
