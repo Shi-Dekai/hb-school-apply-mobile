@@ -1,30 +1,27 @@
 import { defineStore } from 'pinia';
 import { useLocalStorage } from '@src/utils/storage';
+import type { UserInfo } from '@src/api/modules/auth';
 
 export const useStoreUser = defineStore('user', () => {
-    const auth = useLocalStorage('auth', {
-        token: '',
-        org_id: '',
-        system_code: '',
-    });
-    const setAuth = (query: any) => {
-        const { token, system_code, org_id } = query;
-        if (token && token !== auth.value.token) auth.value.token = token;
-        if (org_id && org_id !== auth.value.org_id) auth.value.org_id = org_id;
-        if (system_code && system_code !== auth.value.system_code) auth.value.system_code = system_code;
+    const token = useLocalStorage<string>('token', '');
+    const userInfo = useLocalStorage<Partial<UserInfo>>('userInfo', {});
+    const setToken = (_token: string) => {
+        token.value = _token;
+    };
+    const setUserInfo = (_userInfo: UserInfo) => {
+        userInfo.value = _userInfo;
     };
 
     const clearAuth = () => {
-        auth.value = {
-            token: '',
-            org_id: '',
-            system_code: '',
-        };
+        token.value = '';
+        userInfo.value = {};
     };
 
     return {
-        auth,
-        setAuth,
+        token,
+        userInfo,
+        setToken,
+        setUserInfo,
         clearAuth,
     };
 });

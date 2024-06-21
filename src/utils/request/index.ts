@@ -46,10 +46,10 @@ _request.interceptors.response.use(
         const data = response.data;
         if (data.code === 200) {
             return data;
-        } else if (data.code === 400401) {
+        } else if (data.code === 4001) {
             closeToast();
             storeUser.clearAuth();
-            router.replace({ name: 'Error', query: { type: '403' } });
+            window.location.href = data.data.oauth2_url;
             return data;
         } else {
             console.error('😭😭😭', response);
