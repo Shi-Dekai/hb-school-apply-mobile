@@ -5,14 +5,20 @@ import { GupoField, GupoForm } from '@src/components/UI';
 import { IconCustom } from 'gupo-icons-vue3';
 import { validateIDCard } from 'gupo-utils';
 import * as api from './server';
+import { closeToast, showLoadingToast, showSuccessToast } from '@src/utils/toast';
+import { useRouter } from 'vue-router';
 
 export default defineComponent(
     () => {
+        const router = useRouter();
         const $form = ref();
-        const formData = ref({});
+        const formData = ref<Partial<api.BindAccount>>({});
         const submit = async () => {
-            console.log(formData.value);
             await $form.value?.validate();
+            showLoadingToast();
+            await api.bindAccount(formData.value).finally(() => closeToast());
+            showSuccessToast('账号绑定成功');
+            router.replace({ name: 'Home' });
         };
         return () => (
             <section class={'bindAccount'}>
@@ -25,16 +31,16 @@ export default defineComponent(
                         <p class={'bindAccount-main-title'}>1、请填写您在萧山学校就读儿女的信息进行验证</p>
                         <p class={'bindAccount-main-subtitle'}>如您有多个学生在萧山就读，填写其一即可</p>
                         <GupoField
-                            v-model={formData.value.name}
-                            name='name'
+                            v-model={formData.value.student_name}
+                            name='student_name'
                             label='在读学生姓名'
                             label-align='top'
                             placeholder='请输入在读学生姓名'
                             rules={[{ required: true, message: '请输入在读学生姓名' }]}
                         />
                         <GupoField
-                            v-model={formData.value.card_no}
-                            name='card_no'
+                            v-model={formData.value.student_id_card_no}
+                            name='student_id_card_no'
                             label='在读学生身份证号'
                             label-align='top'
                             placeholder='请输入在读学生身份证号'

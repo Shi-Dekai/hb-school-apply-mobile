@@ -51,6 +51,8 @@ _request.interceptors.response.use(
             storeUser.clearAuth();
             window.location.href = data.data.oauth2_url;
             return data;
+        } else if (data.code === 4002) {
+            router.replace({ name: 'BindAccount' });
         } else {
             console.error('😭😭😭', response);
             if (!response.config.hideErrorToast) showFailToast({ message: data.message || '出错了' });

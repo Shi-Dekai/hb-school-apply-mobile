@@ -1,8 +1,21 @@
 import { request } from '@src/utils/request';
 
+export interface BindAccount {
+    phone: string;
+    student_name: string;
+    student_id_card_no: string;
+}
+
 export const checkPhone = (params: { phone: string }) =>
     request<{ result: boolean }>({
         url: '/api/parent/auth/check-phone',
         params,
         method: 'get',
+    });
+
+export const bindAccount = (data: Partial<BindAccount>) =>
+    request({
+        url: '/api/parent/auth/bind-phone-by-student',
+        data,
+        method: 'post',
     });
