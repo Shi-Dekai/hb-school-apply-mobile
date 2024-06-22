@@ -41,6 +41,10 @@ export default defineComponent(
             const { data } = await api.getSymptomsList();
             symptomsList.value = data.symptoms.map(item => ({ text: item.name, value: item.code }));
         };
+        const getPatriarchPhone = async () => {
+            const { data } = await api.getPatriarchPhone();
+            formData.value.contact_phone = data.phone || '';
+        };
         const submit = async () => {
             console.log(formData.value);
             await $form.value?.validate();
@@ -54,6 +58,7 @@ export default defineComponent(
             getStudentList();
             getDiseasesList();
             getSymptomsList();
+            getPatriarchPhone();
         });
         return () => (
             <section class={'leaveApply'}>

@@ -88,3 +88,9 @@ export const submitLeaveApply = (data: Partial<LeaveApply>) =>
         data,
         method: 'post',
     });
+
+export const getPatriarchPhone = () =>
+    request<{ phone: string }>({
+        url: '/api/parent/leave-approval-order/last-contact-phone',
+        method: 'get',
+    });
