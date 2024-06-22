@@ -5,7 +5,7 @@ import { GupoField, GupoForm } from '@src/components/UI';
 import { IconCustom } from 'gupo-icons-vue3';
 import { validateIDCard } from 'gupo-utils';
 import * as api from './server';
-import { closeToast, showLoadingToast, showSuccessToast } from '@src/utils/toast';
+import { showLoadingToast, showSuccessToast } from '@src/utils/toast';
 import { useRouter } from 'vue-router';
 
 export default defineComponent(
@@ -16,7 +16,7 @@ export default defineComponent(
         const submit = async () => {
             await $form.value?.validate();
             showLoadingToast();
-            await api.bindAccount(formData.value).finally(() => closeToast());
+            await api.bindAccount(formData.value);
             showSuccessToast('账号绑定成功');
             router.replace({ name: 'Home' });
         };

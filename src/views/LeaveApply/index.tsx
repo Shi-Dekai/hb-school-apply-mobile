@@ -7,7 +7,7 @@ import ButtonSelect from '@src/components/ButtonSelect';
 import * as api from './server';
 import './style.scss';
 import dayjs from 'dayjs';
-import { closeToast, showLoadingToast, showSuccessToast } from '@src/utils/toast';
+import { showLoadingToast, showSuccessToast } from '@src/utils/toast';
 import { useRouter } from 'vue-router';
 
 export default defineComponent(
@@ -45,7 +45,7 @@ export default defineComponent(
             console.log(formData.value);
             await $form.value?.validate();
             showLoadingToast();
-            const { data } = await api.submitLeaveApply(formData.value).finally(() => closeToast());
+            const { data } = await api.submitLeaveApply(formData.value);
             showSuccessToast('请假申请提交成功');
             router.back();
             console.log(data);
