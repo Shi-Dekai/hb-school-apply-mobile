@@ -22,9 +22,9 @@ export default defineComponent(
                                     <span>{item.student.gender}</span>
                                     <span class={'g-ml-[8px]'}>{item.student.age}岁</span>
                                 </div>
-                                {props.status === LEAVE_STATUS.LEAVEING && (
+                                {item.status === LEAVE_STATUS.LEAVEING && (
                                     <div class='homeListItem-header-right'>
-                                        <span class={'countDown'}>{item.leave_duration_str}</span>
+                                        <span class={'countDown'}>{item.remaining_time_str}</span>
                                     </div>
                                 )}
                             </div>

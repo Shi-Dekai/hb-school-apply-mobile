@@ -9,6 +9,8 @@ export interface LeaveRecordItem {
     leave_type_str: string;
     leave_duration: string;
     leave_duration_str: string;
+    remaining_time: string;
+    remaining_time_str: string;
     return_at_str: string;
     status: number;
     status_str: string;
