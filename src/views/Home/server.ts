@@ -39,3 +39,9 @@ export const getLeaveRecord = (params: { leave_type?: number; status: number }) 
         params,
         multiple: true,
     });
+
+export const getParentInfo = () =>
+    request<{ nickname: string; leave_request_count: number }>({
+        url: '/api/parent/welcome',
+        method: 'get',
+    });
