@@ -64,6 +64,12 @@ export interface DiagnosedDisease {
     disease_type: number | string;
 }
 
+export interface CommonFile {
+    id: number;
+    visit_url: string;
+    path: string;
+}
+
 export const getStudentList = () =>
     request<student[]>({
         url: '/api/parent/students',
@@ -93,4 +99,11 @@ export const getPatriarchPhone = () =>
     request<{ phone: string }>({
         url: '/api/parent/leave-approval-order/last-contact-phone',
         method: 'get',
+    });
+
+export const commonUpload = (data: { file: File }) =>
+    request<CommonFile>({
+        url: '/api/common/upload',
+        data,
+        method: 'post',
     });

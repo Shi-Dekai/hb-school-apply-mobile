@@ -1,6 +1,6 @@
 import { BottomButton } from '@src/components/BottomButton';
-import { GupoCalendar, GupoCellGroup, GupoCheckbox, GupoCheckboxGroup, GupoField, GupoForm, GupoPicker } from '@src/components/UI';
-import { showNotify } from 'vant';
+import { GupoCalendar, GupoCellGroup, GupoCheckbox, GupoCheckboxGroup, GupoField, GupoForm, GupoPicker, GupoUploader } from '@src/components/UI';
+import { showNotify, type UploaderFileListItem } from 'vant';
 import { usePopup } from '@src/hooks/usePopup';
 import { computed, defineComponent, onMounted, ref } from 'vue';
 import ButtonSelect from '@src/components/ButtonSelect';
@@ -21,12 +21,14 @@ export default defineComponent(
         const studentList = ref<api.student[]>([]);
         const diseasesList = ref<api.DiagnosedDisease[]>([]);
         const symptomsList = ref<{ value: string; text: string }[]>([]);
+        const fileList = ref<UploaderFileListItem[]>([]);
         const formData = ref<Partial<api.LeaveApply>>({
             leave_type: 1,
             symptoms_codes: [],
             symptoms: [],
             diagnosed_diseases_ids: [],
             diagnosed_diseases: [],
+            sick_leave_certs: [],
         });
         const diagnosed_diseases_names = computed(() => formData.value.diagnosed_diseases?.map(item => item.disease_name).join('、'));
         const getStudentList = async () => {
@@ -44,6 +46,11 @@ export default defineComponent(
         const getPatriarchPhone = async () => {
             const { data } = await api.getPatriarchPhone();
             formData.value.contact_phone = data.phone || '';
+        };
+        const afterRead = async (file: File) => {
+            const { data } = await api.commonUpload({ file });
+            formData.value.sick_leave_certs = formData.value.sick_leave_certs?.concat(data.id);
+            fileList.value = fileList.value.concat({ ...data, url: data.visit_url });
         };
         const submit = async () => {
             console.log(formData.value);
@@ -97,6 +104,8 @@ export default defineComponent(
                                                     formData.value.symptoms = [];
                                                     formData.value.diagnosed_diseases_ids = [];
                                                     formData.value.diagnosed_diseases = [];
+                                                    formData.value.sick_leave_certs = [];
+                                                    fileList.value = [];
                                                 }
                                             }}
                                             options={[
@@ -235,6 +244,25 @@ export default defineComponent(
                                     ),
                                 }}
                             </GupoField>
+                            {formData.value.leave_type === 1 && (
+                                <GupoField name='sick_leave_certs' label='病假证明'>
+                                    {{
+                                        input: () => (
+                                            <div>
+                                                <p class={'g-text-[#ddd]'}>非必传，可待医院开具后补充</p>
+                                                <GupoUploader
+                                                    modelValue={fileList.value}
+                                                    after-read={(file: { content: File }) => afterRead(file.content)}
+                                                    onDelete={(file, detail) => {
+                                                        fileList.value.splice(detail.index, 1);
+                                                        formData.value.sick_leave_certs?.splice(detail.index, 1);
+                                                    }}
+                                                />
+                                            </div>
+                                        ),
+                                    }}
+                                </GupoField>
+                            )}
                             {formData.value.leave_type === 2 && (
                                 <GupoField
                                     v-model={formData.value.leave_reason}
