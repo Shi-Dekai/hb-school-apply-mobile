@@ -318,6 +318,7 @@ export default defineComponent(
                 <DiseasePopup position='bottom' closeable class={'g-h-[50%] g-overflow-hidden'}>
                     <GupoCheckboxGroup
                         v-model={formData.value.diagnosed_diseases_ids}
+                        shape='square'
                         class={'g-h-[100%] g-pt-[40px] g-pb-[20px] g-overflow-hidden'}
                         onChange={(ids: number[]) => {
                             formData.value.diagnosed_diseases = diseasesList.value.filter((v: api.DiagnosedDisease) =>
