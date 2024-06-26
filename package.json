@@ -9,7 +9,7 @@
         "serve:prod": "vite serve --mode production",
         "build": "vite build",
         "build:stage": "vite build --mode staging",
-        "build:5503": "vite build --mode production",
+        "build:prod": "vite build --mode production",
         "report": "rimraf dist && vite build",
         "preview": "yarn build && vite preview",
         "deploy": "gupo-deploy --mode staging -p --env_dir ./env",
