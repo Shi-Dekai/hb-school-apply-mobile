@@ -39,7 +39,7 @@ export default defineComponent(
                             <span>{parentInfo.value.nickname || ''}</span>
                         </p>
                         <p class='home-header-left-bottom'>
-                            本年已提交 <span>{parentInfo.value.leave_request_count || ''}</span> 次请假申请
+                            本年已提交 <span>{parentInfo.value.leave_request_count || '0'}</span> 次请假申请
                         </p>
                     </div>
                 </div>
