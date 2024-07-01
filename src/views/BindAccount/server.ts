@@ -19,3 +19,10 @@ export const bindAccount = (data: Partial<BindAccount>) =>
         data,
         method: 'post',
     });
+
+export const loginByStudent = (data: Partial<BindAccount>) =>
+    request<{ token: string }>({
+        url: '/api/parent/auth/login-by-student',
+        data,
+        method: 'post',
+    });

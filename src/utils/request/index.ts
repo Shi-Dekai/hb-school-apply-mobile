@@ -48,8 +48,9 @@ _request.interceptors.response.use(
             return data;
         } else if (data.code === 4001) {
             closeToast();
-            storeUser.clearAuth();
-            window.location.href = data.data.oauth2_url;
+            router.replace({ name: 'Auth' });
+            // storeUser.clearAuth();
+            // window.location.href = data.data.oauth2_url;
             return data;
         } else if (data.code === 4002) {
             router.replace({ name: 'BindAccount' });

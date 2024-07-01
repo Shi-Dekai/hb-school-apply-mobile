@@ -3,6 +3,7 @@ import { useRouter, useRoute } from 'vue-router';
 import { getParams } from 'gupo-utils';
 import { authLogin } from '@src/api/modules/auth';
 import { useStoreUser } from '@src/store/modules/user';
+import { loginByStudent } from '@src/views/BindAccount/server';
 
 const router = useRouter();
 const route = useRoute();
@@ -26,7 +27,22 @@ const init = async () => {
     }
     router.replace({ path: '/' });
 };
-init();
+// init();
+
+const judgeStudentInfo = async () => {
+    console.log('storeUser.studentInfo', storeUser.studentInfo);
+    if (!storeUser.studentInfo) {
+        // 未登录过
+        router.replace({ name: 'BindAccount' });
+    } else {
+        // 获取已填写的信息
+        const { data } = await loginByStudent(storeUser.studentInfo);
+        console.log('重新获取token', data);
+        storeUser.setToken(data.token);
+        router.replace({ name: 'Home' });
+    }
+};
+judgeStudentInfo();
 defineOptions({
     name: 'Auth',
 });
