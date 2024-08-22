@@ -337,24 +337,24 @@ export default defineComponent(
                 </DiseasePopup>
                 <GupoCalendar
                     v-model:show={startDateVisible.value}
-                    // max-date={new Date(dayjs().add(3, 'month').format('YYYY-MM-DD'))}
-                    // show-confirm={false}
-                    // onConfirm={date => {
-                    //     startDateVisible.value = false;
-                    //     formData.value.leave_at_start = dayjs(date).format('YYYY-MM-DD');
-                    //     formData.value.leave_at_end = undefined;
-                    //     formData.value.leave_at_end_period = undefined;
-                    // }}
+                    max-date={new Date(dayjs().add(3, 'month').format('YYYY-MM-DD'))}
+                    show-confirm={false}
+                    onConfirm={date => {
+                        startDateVisible.value = false;
+                        formData.value.leave_at_start = dayjs(date).format('YYYY-MM-DD');
+                        formData.value.leave_at_end = undefined;
+                        formData.value.leave_at_end_period = undefined;
+                    }}
                 />
                 <GupoCalendar
                     v-model:show={endDateVisible.value}
-                    // min-date={new Date(dayjs(formData.value.leave_at_start).format('YYYY-MM-DD'))}
-                    // max-date={new Date(dayjs().add(3, 'month').format('YYYY-MM-DD'))}
-                    // show-confirm={false}
-                    // onConfirm={date => {
-                    //     endDateVisible.value = false;
-                    //     formData.value.leave_at_end = dayjs(date).format('YYYY-MM-DD');
-                    // }}
+                    min-date={new Date(dayjs(formData.value.leave_at_start).format('YYYY-MM-DD'))}
+                    max-date={new Date(dayjs().add(3, 'month').format('YYYY-MM-DD'))}
+                    show-confirm={false}
+                    onConfirm={date => {
+                        endDateVisible.value = false;
+                        formData.value.leave_at_end = dayjs(date).format('YYYY-MM-DD');
+                    }}
                 />
             </section>
         );
