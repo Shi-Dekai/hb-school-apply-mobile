@@ -7,16 +7,20 @@ import { validateIDCard } from 'gupo-utils';
 import * as api from './server';
 import { showLoadingToast, showSuccessToast } from '@src/utils/toast';
 import { useRouter } from 'vue-router';
+import { useStoreUser } from '@src/store/modules/user';
 
 export default defineComponent(
     () => {
+        const storeUser = useStoreUser();
         const router = useRouter();
         const $form = ref();
         const formData = ref<Partial<api.BindAccount>>({});
         const submit = async () => {
             await $form.value?.validate();
             showLoadingToast();
-            await api.bindAccount(formData.value);
+            // await api.bindAccount(formData.value);
+            await api.loginByStudent(formData.value);
+            storeUser.setStudentInfo(formData.value as api.BindAccount);
             showSuccessToast('账号绑定成功');
             router.replace({ name: 'Home' });
         };

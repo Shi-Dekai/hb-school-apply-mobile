@@ -35,7 +35,7 @@ export default defineComponent(
                 <div class='home-header'>
                     <div class='home-header-left'>
                         <p class='home-header-left-top'>
-                            <span>你好，</span>
+                            <span>你好</span>
                             <span>{parentInfo.value.nickname || ''}</span>
                         </p>
                         <p class='home-header-left-bottom'>
