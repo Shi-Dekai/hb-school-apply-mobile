@@ -9,7 +9,7 @@ type PropsTpye = {
 };
 
 export default defineComponent(
-    (props: PropsTpye) => {
+    (props: PropsTpye, context) => {
         return () => (
             <section class='homeList'>
                 <GlobalList
@@ -54,9 +54,10 @@ export default defineComponent(
                             </div>
                         </section>
                     )}
+                    onListChange={() => context.emit('updateCount')}
                 />
             </section>
         );
     },
-    { name: 'HomeList', props: ['status'] }
+    { name: 'HomeList', props: ['status'], emits: ['updateCount'] }
 );

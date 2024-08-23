@@ -47,7 +47,7 @@ export default defineComponent(
                     <GupoTabs v-model:active={active.value} line-width={20} line-height={4}>
                         {tabs.value.map(item => (
                             <GupoTab title={`${item.title}(${item.count})`} name={item.status} key={item.status}>
-                                <HomeList status={item.status} />
+                                <HomeList status={item.status} onUpdateCount={() => getLeaveRecordCount()} />
                             </GupoTab>
                         ))}
                     </GupoTabs>
