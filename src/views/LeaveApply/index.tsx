@@ -26,7 +26,7 @@ export default defineComponent(
             leave_type: 1,
             symptoms_codes: [],
             symptoms: [],
-            diagnosed_diseases_ids: [],
+            diagnosed_diseases_types: [],
             diagnosed_diseases: [],
             sick_leave_certs: [],
         });
@@ -37,7 +37,7 @@ export default defineComponent(
         };
         const getDiseasesList = async () => {
             const { data } = await api.getDiseasesList();
-            diseasesList.value = data.diseases.map(item => ({ ...item, disease_type: item.disease_type.toString() }));
+            diseasesList.value = data.diseases;
         };
         const getSymptomsList = async () => {
             const { data } = await api.getSymptomsList();
@@ -102,7 +102,7 @@ export default defineComponent(
                                                 } else {
                                                     formData.value.symptoms_codes = [];
                                                     formData.value.symptoms = [];
-                                                    formData.value.diagnosed_diseases_ids = [];
+                                                    formData.value.diagnosed_diseases_types = [];
                                                     formData.value.diagnosed_diseases = [];
                                                     formData.value.sick_leave_certs = [];
                                                     fileList.value = [];
@@ -317,18 +317,18 @@ export default defineComponent(
                 </StudentPopup>
                 <DiseasePopup position='bottom' closeable class={'g-h-[50%] g-overflow-hidden'}>
                     <GupoCheckboxGroup
-                        v-model={formData.value.diagnosed_diseases_ids}
+                        v-model={formData.value.diagnosed_diseases_types}
                         shape='square'
                         class={'g-h-[100%] g-pt-[40px] g-pb-[20px] g-overflow-hidden'}
                         onChange={(ids: number[]) => {
                             formData.value.diagnosed_diseases = diseasesList.value.filter((v: api.DiagnosedDisease) =>
-                                formData.value.diagnosed_diseases_ids?.includes(v.id)
+                                formData.value.diagnosed_diseases_types?.includes(v.disease_type)
                             );
                         }}
                     >
                         <div class={'g-h-[100%] g-overflow-auto g-pl-[30%]'}>
                             {diseasesList.value.map(item => (
-                                <GupoCheckbox name={item.id} key={item.id} class={'g-mb-[8px]'}>
+                                <GupoCheckbox name={item.disease_type} key={item.disease_type} class={'g-mb-[8px]'}>
                                     {item.disease_name}
                                 </GupoCheckbox>
                             ))}

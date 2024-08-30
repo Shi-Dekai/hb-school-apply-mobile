@@ -42,7 +42,7 @@ export interface LeaveApply {
     symptoms: Symptom[];
     symptoms_codes: string[];
     diagnosed_diseases: DiagnosedDisease[];
-    diagnosed_diseases_ids: number[];
+    diagnosed_diseases_types: string[];
     leave_at_start: string;
     leave_at_start_period: number;
     leave_at_end: string;
@@ -59,9 +59,8 @@ export interface Symptom {
 }
 
 export interface DiagnosedDisease {
-    id: number;
     disease_name: string;
-    disease_type: number | string;
+    disease_type: string;
 }
 
 export interface CommonFile {
