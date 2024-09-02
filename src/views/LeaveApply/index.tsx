@@ -157,6 +157,9 @@ export default defineComponent(
                                         placeholder='请选择医院确诊疾病'
                                         is-link
                                         readonly
+                                        autosize
+                                        type='textarea'
+                                        rows='1'
                                         onClick={() => showDiseasePopup()}
                                     />
                                 </>
