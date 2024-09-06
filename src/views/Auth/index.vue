@@ -35,11 +35,15 @@ const judgeStudentInfo = async () => {
         // 未登录过
         router.replace({ name: 'BindAccount' });
     } else {
-        // 获取已填写的信息
-        const { data } = await loginByStudent(storeUser.studentInfo);
-        console.log('重新获取token', data);
-        storeUser.setToken(data.token);
-        router.replace({ name: 'Home' });
+        try {
+            // 获取已填写的信息
+            const { data } = await loginByStudent(storeUser.studentInfo);
+            console.log('重新获取token', data);
+            storeUser.setToken(data.token);
+            router.replace({ name: 'Home' });
+        } catch (error) {
+            router.replace({ name: 'BindAccount' });
+        }
     }
 };
 judgeStudentInfo();
