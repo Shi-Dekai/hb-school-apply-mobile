@@ -144,6 +144,8 @@ export default defineComponent(
                                                         formData.value.symptoms = options.map(item => ({ name: item.text, code: item.value }));
                                                     }}
                                                     options={symptomsList.value}
+                                                    addOption={true}
+                                                    onAdd={(option: { text: string; value: string }) => symptomsList.value.push(option)}
                                                     class={'g-mt-[8px]'}
                                                 />
                                             ),
