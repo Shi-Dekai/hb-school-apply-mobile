@@ -10,7 +10,8 @@ export const useAddSymptom = (onAdd: (option: { text: string; value: number | st
         $form.value?.resetValidation();
         visible.value = true;
     };
-    const submit = async () => {
+    const submit = async (action: string) => {
+        if (action === 'cancel') return true;
         return await $form.value
             ?.validate()
             .then(() => {
@@ -23,7 +24,7 @@ export const useAddSymptom = (onAdd: (option: { text: string; value: number | st
     const AddSymptom = defineComponent(
         () => {
             return () => (
-                <GupoDialog v-model:show={visible.value} title={'请输入症状表现'} show-cancel-button={true} before-close={() => submit()}>
+                <GupoDialog v-model:show={visible.value} title={'请输入症状表现'} show-cancel-button={true} before-close={(action: string) => submit(action)}>
                     <GupoForm ref={$form}>
                         <GupoCellGroup inset>
                             <GupoField
