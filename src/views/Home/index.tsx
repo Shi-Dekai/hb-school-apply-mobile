@@ -12,8 +12,8 @@ export default defineComponent(
         const active = ref(0);
         const parentInfo = ref<Partial<{ nickname: string; leave_request_count: number }>>({});
         const tabs = ref([
-            { title: '请假中', status: 2, count: 0 },
             { title: '待审核', status: 1, count: 0 },
+            { title: '请假中', status: 2, count: 0 },
             { title: '已结束', status: 4, count: 0 },
             { title: '未通过', status: 3, count: 0 },
         ]);
