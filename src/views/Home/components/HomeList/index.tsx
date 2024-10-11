@@ -3,6 +3,7 @@ import { defineComponent } from 'vue';
 import * as api from '@src/views/Home/server';
 import './style.scss';
 import { LEAVE_STATUS } from '../../dict';
+import { useRouter } from 'vue-router';
 
 type PropsTpye = {
     status: number;
@@ -10,12 +11,16 @@ type PropsTpye = {
 
 export default defineComponent(
     (props: PropsTpye, context) => {
+        const router = useRouter();
         return () => (
             <section class='homeList'>
                 <GlobalList
                     request={() => api.getLeaveRecord({ status: props.status })}
                     listItem={({ item }) => (
-                        <section class='homeListItem'>
+                        <section
+                            class='homeListItem'
+                            onClick={() => item.status === LEAVE_STATUS.FAILED && router.push({ name: 'LeaveApply', query: { id: item.id } })}
+                        >
                             <div class='homeListItem-header'>
                                 <div class={'homeListItem-header-left'}>
                                     <div>{item.student.name}</div>

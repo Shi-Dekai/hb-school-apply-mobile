@@ -5,16 +5,18 @@ import { usePopup } from '@src/hooks/usePopup';
 import { computed, defineComponent, onMounted, ref } from 'vue';
 import ButtonSelect from '@src/components/ButtonSelect';
 import * as api from './server';
+import { getLeaveOrderDetail } from './server';
 import './style.scss';
 import dayjs from 'dayjs';
 import { showLoadingToast, showSuccessToast } from '@src/utils/toast';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 
 export default defineComponent(
     () => {
         const { Popup: StudentPopup, closePopup: closeStudentPopup, showPopup: showStudentPopup } = usePopup();
         const { Popup: DiseasePopup, showPopup: showDiseasePopup } = usePopup();
         const router = useRouter();
+        const route = useRoute();
         const $form = ref();
         const startDateVisible = ref(false);
         const endDateVisible = ref(false);
@@ -52,6 +54,31 @@ export default defineComponent(
             formData.value.sick_leave_certs = formData.value.sick_leave_certs?.concat(data.id);
             fileList.value = fileList.value.concat({ ...data, url: data.visit_url });
         };
+        const echo = async () => {
+            const { data } = await getLeaveOrderDetail({ id: Number(route.query.id) });
+            formData.value = {
+                student_id: data.student_id,
+                student_name: data.student.name,
+                leave_type: data.leave_type,
+                symptoms_codes: data.symptoms.map(v => v.symptom_code),
+                symptoms: data.symptoms.map(v => ({ name: v.symptom_name, code: v.symptom_code })),
+                diagnosed_diseases_types: data.diagnosed_diseases.map(v => v.disease_type),
+                diagnosed_diseases: data.diagnosed_diseases.map(v => ({ disease_name: v.disease_name, disease_type: v.disease_type })),
+                sick_leave_certs: data.sick_leave_cert_files.map(v => v.id),
+                leave_at_start: data.leave_at_start,
+                leave_at_start_period: data.leave_at_start_period,
+                leave_at_end: data.leave_at_end,
+                leave_at_end_period: data.leave_at_end_period,
+                contact_phone: data.contact_phone,
+                remark: data.remark,
+                leave_reason: data.leave_reason,
+            };
+            symptomsList.value = symptomsList.value.concat(
+                data.symptoms.filter(v => v.symptom_code.includes('other_')).map(v => ({ text: v.symptom_name, value: v.symptom_code }))
+            );
+            fileList.value = data.sick_leave_cert_files.map(v => ({ id: v.id, path: v.storage_path, url: v.visit_url }));
+        };
+
         const submit = async () => {
             console.log(formData.value);
             await $form.value?.validate();
@@ -66,6 +93,9 @@ export default defineComponent(
             getDiseasesList();
             getSymptomsList();
             getPatriarchPhone();
+            if (route.query.id) {
+                echo();
+            }
         });
         return () => (
             <section class={'leaveApply'}>

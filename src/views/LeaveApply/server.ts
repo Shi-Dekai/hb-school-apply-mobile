@@ -53,6 +53,58 @@ export interface LeaveApply {
     leave_reason: string;
 }
 
+export interface LeaveOrderDetail {
+    id: number;
+    student_id: number;
+    leave_at_start: string;
+    leave_at_start_period: number;
+    leave_at_end: string;
+    leave_at_end_period: number;
+    leave_at: {
+        start: string;
+        end: string;
+    };
+    student: {
+        name: string;
+        gender: string;
+        age: number;
+    };
+    leave_type: number;
+    leave_type_str: string;
+    leave_reason: string;
+    symptoms: {
+        id: number;
+        symptom_code: string;
+        symptom_name: string;
+    }[];
+    diagnosed_diseases: {
+        id: number;
+        disease_type: string;
+        disease_name: string;
+    }[];
+    diagnosed_at: string;
+    sick_leave_cert_files: { id: number; file_name: string; file_extension: string; storage_path: string; visit_url: string }[];
+    contact_phone: string;
+    status: number;
+    status_str: string;
+    reject_reason: string;
+    audit_user: {
+        uid: string;
+        name: string;
+    };
+    audit_remark: string;
+    remark: string;
+    workflow: {
+        type: string;
+        title: string;
+        desc: string;
+        time: string;
+        remark: string;
+    }[];
+    submitted_at: string;
+    audited_at: string;
+}
+
 export interface Symptom {
     code: string;
     name: string;
@@ -85,6 +137,13 @@ export const getSymptomsList = () =>
     request<{ symptoms: { code: string; name: string }[] }>({
         url: '/api/common/leave-approval-order/symptoms',
         method: 'get',
+    });
+
+export const getLeaveOrderDetail = (params: { id: number }) =>
+    request<LeaveOrderDetail>({
+        url: '/api/parent/leave-approval-order/details',
+        method: 'get',
+        params,
     });
 
 export const submitLeaveApply = (data: Partial<LeaveApply>) =>
