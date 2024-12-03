@@ -4,6 +4,26 @@
         <meta charset="UTF-8" />
         <link rel="icon" href="/favicon.ico" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, viewport-fit=cover" />
+        <meta name="wpk-bid" content="dta_2_140112">
+        <script>
+            var isDingtalk = navigator && /DingTalk/.test(navigator.userAgent);
+            var isProductEnv = window &&window.location &&window.location.host
+                            && window.location.host.indexOf('127.0.0.1')===-1
+                            && window.location.host.indexOf('localhost')===-1
+                            && window.location.host.indexOf('demo.group-ds.com')===-1
+            if (isProductEnv) {
+                !(function(c,i,e,b){var h=i.createElement("script");
+                    var f=i.getElementsByTagName("script")[0];
+                    h.type="text/javascript";
+                    h.crossorigin=true;
+                    h.onload=function(){
+                        c[b]||(c[b]=new c.wpkReporter({bid:"dta_2_140112"}));c[b].installAll()
+                    };
+                    f.parentNode.insertBefore(h,f);
+                    h.src=e
+                })(window,document,"https://g.alicdn.com/woodpeckerx/jssdk??wpkReporter.js","__wpk");
+            }
+        </script>
         <title>%VITE_APP_TAG%%VITE_APP_TITLE%</title>
     </head>
     <body>
