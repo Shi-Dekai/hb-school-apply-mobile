@@ -13,7 +13,7 @@
         "report": "rimraf dist && vite build",
         "preview": "yarn build && vite preview",
         "deploy": "gupo-deploy --mode staging -p --env_dir ./env",
-        "deploy:prod": "gupo-deploy --mode production -p --env_dir ./env --verbose",
+        "deploy:prod": "gupo-deploy --mode production -p --env_dir ./env",
         "deploy:prod-zs": "gupo-deploy --oss_tag release-5503--v",
         "cache:vite": "rimraf node_modules/.vite",
         "type:check": "vue-tsc --noEmit --skipLibCheck",
