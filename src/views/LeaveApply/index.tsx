@@ -63,7 +63,7 @@ export default defineComponent(
                 symptoms_codes: data.symptoms.map(v => v.symptom_code),
                 symptoms: data.symptoms.map(v => ({ name: v.symptom_name, code: v.symptom_code })),
                 diagnosed_diseases_types: data.diagnosed_diseases.map(v => v.disease_type),
-                diagnosed_diseases: data.diagnosed_diseases.map(v => ({ disease_name: v.disease_name, disease_type: v.disease_type })),
+                diagnosed_diseases: data.diagnosed_diseases.map(v => ({ disease_name: v.disease_name, disease_type: v.disease_type, desc: v.desc })),
                 sick_leave_certs: data.sick_leave_cert_files.map(v => v.id),
                 leave_at_start: data.leave_at_start,
                 leave_at_start_period: data.leave_at_start_period,
@@ -350,7 +350,7 @@ export default defineComponent(
                     />
                     <p class={'g-text-center g-color-[#878791] g-pb-[20px]'}>提示：仅展示萧山区学生信息</p>
                 </StudentPopup>
-                <DiseasePopup position='bottom' closeable class={'g-h-[50%] g-overflow-hidden'}>
+                <DiseasePopup position='bottom' closeable class={'g-h-[70%] g-overflow-hidden'}>
                     <GupoCheckboxGroup
                         v-model={formData.value.diagnosed_diseases_types}
                         shape='square'
@@ -361,10 +361,11 @@ export default defineComponent(
                             );
                         }}
                     >
-                        <div class={'g-h-[100%] g-overflow-auto g-pl-[30%]'}>
+                        <div class={'g-h-[100%] g-overflow-auto g-px-[28px] diseasesList'}>
                             {diseasesList.value.map(item => (
-                                <GupoCheckbox name={item.disease_type} key={item.disease_type} class={'g-mb-[8px]'}>
+                                <GupoCheckbox name={item.disease_type} key={item.disease_type} class={'g-mb-[16px]'}>
                                     {item.disease_name}
+                                    {item.desc && <p class={'g-mt-[4px] g-color-[#666]'}>备注: {item.desc}</p>}
                                 </GupoCheckbox>
                             ))}
                         </div>

@@ -81,6 +81,7 @@ export interface LeaveOrderDetail {
         id: number;
         disease_type: string;
         disease_name: string;
+        desc: string;
     }[];
     diagnosed_at: string;
     sick_leave_cert_files: { id: number; file_name: string; file_extension: string; storage_path: string; visit_url: string }[];
@@ -113,6 +114,7 @@ export interface Symptom {
 export interface DiagnosedDisease {
     disease_name: string;
     disease_type: string;
+    desc: string;
 }
 
 export interface CommonFile {

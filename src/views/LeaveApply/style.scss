@@ -4,4 +4,14 @@
     .van-field__label {
         color: #878791;
     }
+
+    .diseasesList {
+        .van-checkbox {
+            align-items: flex-start;
+
+            .van-checkbox__icon {
+                margin-top: 2px;
+            }
+        }
+    }
 }
