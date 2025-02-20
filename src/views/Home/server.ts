@@ -32,7 +32,7 @@ export interface Student {
     age: number;
 }
 
-export const getLeaveRecord = (params: { leave_type?: number; status: number }) =>
+export const getLeaveRecord = (params: { leave_type?: number; status?: number; leave_status?: number }) =>
     request<{ list: LeaveRecordItem[]; paginate: { total: number } }>({
         url: '/api/parent/leave-approval-order/list',
         method: 'get',

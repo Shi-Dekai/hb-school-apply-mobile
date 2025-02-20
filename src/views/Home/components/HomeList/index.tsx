@@ -2,11 +2,12 @@ import { GlobalList } from '@src/components/GlobalList';
 import { defineComponent } from 'vue';
 import * as api from '@src/views/Home/server';
 import './style.scss';
-import { LEAVE_STATUS } from '../../dict';
+import { AUDIT_STATUS, LEAVE_STATUS } from '../../dict';
 import { useRouter } from 'vue-router';
 
 type PropsTpye = {
-    status: number;
+    status?: number;
+    leaveStatus?: number;
 };
 
 export default defineComponent(
@@ -19,7 +20,7 @@ export default defineComponent(
                     listItem={({ item }) => (
                         <section
                             class='homeListItem'
-                            onClick={() => item.status === LEAVE_STATUS.FAILED && router.push({ name: 'LeaveApply', query: { id: item.id } })}
+                            onClick={() => item.status === AUDIT_STATUS.FAILED && router.push({ name: 'LeaveApply', query: { id: item.id } })}
                         >
                             <div class='homeListItem-header'>
                                 <div class={'homeListItem-header-left'}>
@@ -27,7 +28,7 @@ export default defineComponent(
                                     <span>{item.student.gender}</span>
                                     <span class={'g-ml-[8px]'}>{item.student.age}岁</span>
                                 </div>
-                                {item.status === LEAVE_STATUS.LEAVEING && (
+                                {item.status === AUDIT_STATUS.LEAVEING && (
                                     <div class='homeListItem-header-right'>
                                         <span class={'countDown'}>{item.remaining_time_str}</span>
                                     </div>
@@ -44,13 +45,13 @@ export default defineComponent(
                                     <label>请假类型：</label>
                                     <div>{item.leave_type_str}</div>
                                 </div>
-                                {props.status === LEAVE_STATUS.ENDED && (
+                                {props.leaveStatus === LEAVE_STATUS.FINISHED && (
                                     <div class='homeListItem-main-row'>
                                         <label>返校时间：</label>
                                         <div>{item.return_at_str}</div>
                                     </div>
                                 )}
-                                {props.status === LEAVE_STATUS.FAILED && (
+                                {props.status === AUDIT_STATUS.FAILED && (
                                     <div class='homeListItem-main-row'>
                                         <label>拒绝原因：</label>
                                         <div>{item.reject_reason}</div>
@@ -64,5 +65,5 @@ export default defineComponent(
             </section>
         );
     },
-    { name: 'HomeList', props: ['status'], emits: ['updateCount'] }
+    { name: 'HomeList', props: ['status', 'leaveStatus'], emits: ['updateCount'] }
 );

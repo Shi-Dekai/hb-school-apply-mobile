@@ -14,7 +14,7 @@ export default defineComponent(
         const tabs = ref([
             { title: '待审核', status: 1, count: 0 },
             { title: '请假中', status: 2, count: 0 },
-            { title: '已结束', status: 4, count: 0 },
+            { title: '已结束', count: 0, leave_status: 2 },
             { title: '未通过', status: 3, count: 0 },
         ]);
         const getLeaveRecordCount = async () => {
@@ -47,7 +47,7 @@ export default defineComponent(
                     <GupoTabs v-model:active={active.value} line-width={20} line-height={4}>
                         {tabs.value.map(item => (
                             <GupoTab title={`${item.title}(${item.count})`} name={item.status} key={item.status}>
-                                <HomeList status={item.status} onUpdateCount={() => getLeaveRecordCount()} />
+                                <HomeList status={item.status} leaveStatus={item.leave_status} onUpdateCount={() => getLeaveRecordCount()} />
                             </GupoTab>
                         ))}
                     </GupoTabs>
