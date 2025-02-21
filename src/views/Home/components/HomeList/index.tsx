@@ -16,7 +16,7 @@ export default defineComponent(
         return () => (
             <section class='homeList'>
                 <GlobalList
-                    request={() => api.getLeaveRecord({ status: props.status })}
+                    request={() => api.getLeaveRecord({ status: props.status, leave_status: props.leaveStatus })}
                     listItem={({ item }) => (
                         <section
                             class='homeListItem'
