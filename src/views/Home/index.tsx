@@ -20,7 +20,7 @@ export default defineComponent(
         const getLeaveRecordCount = async () => {
             for (let i = 0; i < tabs.value.length; i++) {
                 const item = tabs.value[i];
-                const { data } = await api.getLeaveRecord({ status: item.status });
+                const { data } = await api.getLeaveRecord({ status: item.status, leave_status: item.leave_status });
                 item.count = data.paginate.total;
             }
         };
