@@ -13,8 +13,8 @@ export default defineComponent(
         const parentInfo = ref<Partial<{ nickname: string; leave_request_count: number }>>({});
         const tabs = ref([
             { title: '待审核', status: 1, count: 0 },
-            { title: '请假中', status: 2, count: 0 },
-            { title: '已结束', count: 0, leave_status: 2 },
+            { title: '请假中', status: 2, leave_status: 1, count: 0 },
+            { title: '已结束', status: 2, leave_status: 2, count: 0 },
             { title: '未通过', status: 3, count: 0 },
         ]);
         const getLeaveRecordCount = async () => {
