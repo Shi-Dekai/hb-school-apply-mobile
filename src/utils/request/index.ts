@@ -48,7 +48,9 @@ _request.interceptors.response.use(
             return data;
         } else if (data.code === 4001) {
             closeToast();
-            router.replace({ name: 'Auth' });
+            if (router.currentRoute.value.name !== 'Auth') {
+                router.replace({ name: 'Auth' });
+            }
             // storeUser.clearAuth();
             // window.location.href = data.data.oauth2_url;
             return data;
