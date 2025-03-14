@@ -373,6 +373,7 @@ export default defineComponent(
                 </DiseasePopup>
                 <GupoCalendar
                     v-model:show={startDateVisible.value}
+                    min-date={new Date(dayjs().subtract(3, 'year').format('YYYY-MM-DD'))}
                     max-date={new Date(dayjs().add(3, 'month').format('YYYY-MM-DD'))}
                     show-confirm={false}
                     onConfirm={date => {
