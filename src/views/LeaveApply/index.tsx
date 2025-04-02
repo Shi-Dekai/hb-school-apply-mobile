@@ -50,9 +50,18 @@ export default defineComponent(
             formData.value.contact_phone = data.phone || '';
         };
         const afterRead = async (file: File) => {
-            const { data } = await api.commonUpload({ file });
+            file.status = 'uploading';
+            file.message = '上传中...';
+            const { data } = await api.commonUpload({ file: file.content }).catch(() => {
+                file.status = 'failed';
+                file.message = '上传失败';
+            });
+            file.id = data.id;
+            file.status = 'success';
+            file.message = '';
             formData.value.sick_leave_certs = formData.value.sick_leave_certs?.concat(data.id);
-            fileList.value = fileList.value.concat({ ...data, url: data.visit_url });
+            console.log(formData.value);
+            console.log(fileList.value);
         };
         const echo = async () => {
             const { data } = await getLeaveOrderDetail({ id: Number(route.query.id) });
@@ -286,11 +295,11 @@ export default defineComponent(
                                             <div>
                                                 <p class={'g-text-[#ddd]'}>非必传，可待医院开具后补充</p>
                                                 <GupoUploader
-                                                    modelValue={fileList.value}
-                                                    after-read={(file: { content: File }) => afterRead(file.content)}
+                                                    v-model:modelValue={fileList.value}
+                                                    after-read={(file: File) => afterRead(file)}
                                                     onDelete={(file, detail) => {
-                                                        fileList.value.splice(detail.index, 1);
-                                                        formData.value.sick_leave_certs?.splice(detail.index, 1);
+                                                        fileList.value = fileList.value.filter(v => v.id !== file.id);
+                                                        formData.value.sick_leave_certs = formData.value.sick_leave_certs?.filter(v => v !== file.id) || [];
                                                     }}
                                                 />
                                             </div>
