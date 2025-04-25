@@ -48,11 +48,6 @@ export default defineComponent(
                             label='在读学生身份证号'
                             label-align='top'
                             placeholder='请输入在读学生身份证号'
-                            rules={[
-                                {
-                                    validator: value => (!value ? '请输入在读学生身份证号' : validateIDCard(value) || '请输入正确的身份证号'),
-                                },
-                            ]}
                         />
                         <GupoField
                             v-model={formData.value.student_other_id_number}
