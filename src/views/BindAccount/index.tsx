@@ -50,11 +50,16 @@ export default defineComponent(
                             placeholder='请输入在读学生身份证号'
                             rules={[
                                 {
-                                    required: true,
-                                    message: '请输入在读学生身份证号',
                                     validator: value => (!value ? '请输入在读学生身份证号' : validateIDCard(value) || '请输入正确的身份证号'),
                                 },
                             ]}
+                        />
+                        <GupoField
+                            v-model={formData.value.student_other_id_number}
+                            name='student_other_id_number'
+                            label='在读学生其它证件号码'
+                            label-align='top'
+                            placeholder='请输入在读学生其它证件号码'
                         />
                         <p class={'bindAccount-main-title'}>2、请填写您在学校留存的您的联系手机号</p>
                         <GupoField
