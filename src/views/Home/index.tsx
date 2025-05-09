@@ -5,9 +5,14 @@ import { BottomButton } from '@src/components/BottomButton';
 import HomeList from './components/HomeList';
 import * as api from '@src/views/Home/server';
 import { useRouter } from 'vue-router';
+import { IconCustom } from 'gupo-icons-vue3';
+import { showConfirmDialog } from 'vant';
+import { useStoreUser } from '@src/store/modules/user';
+import { showLoadingToast, showSuccessToast } from '@src/utils/toast';
 
 export default defineComponent(
     () => {
+        const storeUser = useStoreUser();
         const router = useRouter();
         const active = ref(0);
         const parentInfo = ref<Partial<{ nickname: string; leave_request_count: number }>>({});
@@ -41,6 +46,25 @@ export default defineComponent(
                         <p class='home-header-left-bottom'>
                             本年已提交 <span>{parentInfo.value.leave_request_count || '0'}</span> 次请假申请
                         </p>
+                    </div>
+                    <div
+                        class='home-header-right'
+                        onClick={() => {
+                            showConfirmDialog({
+                                title: '解除绑定',
+                                message: '您是否确认解除当前就读学生的关联信息确认后已关联的所有学生信息将解除',
+                            }).then(() => {
+                                showLoadingToast();
+                                setTimeout(() => {
+                                    storeUser.clearStudentInfo();
+                                    showSuccessToast('解绑成功');
+                                    router.replace({ name: 'BindAccount' });
+                                }, 1000);
+                            });
+                        }}
+                    >
+                        解除绑定
+                        <IconCustom icon='right' />
                     </div>
                 </div>
                 <div class='home-main'>
