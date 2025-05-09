@@ -41,7 +41,7 @@ export default defineComponent(
                     <div class='home-header-left'>
                         <p class='home-header-left-top'>
                             <span>你好</span>
-                            <span>{parentInfo.value.nickname || ''}</span>
+                            {storeUser.studentInfo?.phone && <span>{`(${storeUser.studentInfo?.phone})`}</span>}
                         </p>
                         <p class='home-header-left-bottom'>
                             本年已提交 <span>{parentInfo.value.leave_request_count || '0'}</span> 次请假申请

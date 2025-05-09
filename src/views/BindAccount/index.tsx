@@ -3,7 +3,6 @@ import './style.scss';
 import { BottomButton } from '@src/components/BottomButton';
 import { GupoField, GupoForm } from '@src/components/UI';
 import { IconCustom } from 'gupo-icons-vue3';
-import { validateIDCard } from 'gupo-utils';
 import * as api from './server';
 import { showLoadingToast, showSuccessToast } from '@src/utils/toast';
 import { useRouter } from 'vue-router';
