@@ -1,22 +1,29 @@
 import { GlobalList } from '@src/components/GlobalList';
-import { defineComponent } from 'vue';
+import { defineComponent, ref } from 'vue';
 import * as api from '@src/views/Home/server';
 import './style.scss';
 import { AUDIT_STATUS, LEAVE_STATUS } from '../../dict';
 import { useRouter } from 'vue-router';
+import { IconCustom } from 'gupo-icons-vue3';
 
 type PropsTpye = {
     status?: number;
     leaveStatus?: number;
+    isCancel?: number;
 };
 
 export default defineComponent(
     (props: PropsTpye, context) => {
         const router = useRouter();
+        const $list = ref();
+        const init = () => {
+            $list.value.init();
+        };
+        context.expose({ init });
         return () => (
             <section class='homeList'>
                 <GlobalList
-                    request={() => api.getLeaveRecord({ status: props.status, leave_status: props.leaveStatus })}
+                    request={() => api.getLeaveRecord({ status: props.status, leave_status: props.leaveStatus, is_cancel: props.isCancel })}
                     listItem={({ item }) => (
                         <section
                             class='homeListItem'
@@ -28,11 +35,12 @@ export default defineComponent(
                                     <span>{item.student.gender}</span>
                                     <span class={'g-ml-[8px]'}>{item.student.age}岁</span>
                                 </div>
-                                {item.status === AUDIT_STATUS.LEAVEING && (
-                                    <div class='homeListItem-header-right'>
+                                <div class='homeListItem-header-right'>
+                                    {item.status === AUDIT_STATUS.LEAVEING && item.is_cancel === 0 && (
                                         <span class={'countDown'}>{item.remaining_time_str}</span>
-                                    </div>
-                                )}
+                                    )}
+                                </div>
+                                {item.is_cancel === 1 && <IconCustom class='homeListItem-header-icon' icon='yizuofei' />}
                             </div>
                             <div class='homeListItem-main'>
                                 <div class='homeListItem-main-row'>
@@ -58,12 +66,22 @@ export default defineComponent(
                                     </div>
                                 )}
                             </div>
+                            <div
+                                class='homeListItem-main-buttons'
+                                onClick={e => {
+                                    e.stopPropagation();
+                                    context.emit('revocation', item);
+                                }}
+                            >
+                                撤销请假
+                            </div>
                         </section>
                     )}
+                    ref={$list}
                     onListChange={() => context.emit('updateCount')}
                 />
             </section>
         );
     },
-    { name: 'HomeList', props: ['status', 'leaveStatus'], emits: ['updateCount'] }
+    { name: 'HomeList', props: ['status', 'leaveStatus', 'isCancel'], emits: ['updateCount', 'revocation'] }
 );

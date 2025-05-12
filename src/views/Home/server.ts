@@ -19,6 +19,7 @@ export interface LeaveRecordItem {
     submitted_at: string;
     audited_at: string;
     audit_user: string;
+    is_cancel: 0 | 1;
 }
 
 export interface LeaveAt {
@@ -32,7 +33,7 @@ export interface Student {
     age: number;
 }
 
-export const getLeaveRecord = (params: { leave_type?: number; status?: number; leave_status?: number }) =>
+export const getLeaveRecord = (params: { leave_type?: number; status?: number; leave_status?: number; is_cancel?: number }) =>
     request<{ list: LeaveRecordItem[]; paginate: { total: number } }>({
         url: '/api/parent/leave-approval-order/list',
         method: 'get',
@@ -44,4 +45,11 @@ export const getParentInfo = () =>
     request<{ nickname: string; leave_request_count: number }>({
         url: '/api/parent/welcome',
         method: 'get',
+    });
+
+export const leaveApprovalOrderCancel = (data: { id: number }) =>
+    request<{ nickname: string; leave_request_count: number }>({
+        url: '/api/parent/leave-approval-order/cancel',
+        method: 'post',
+        data,
     });

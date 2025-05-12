@@ -14,18 +14,21 @@ export default defineComponent(
     () => {
         const storeUser = useStoreUser();
         const router = useRouter();
+        const $HomeList = ref();
         const active = ref(0);
         const parentInfo = ref<Partial<{ nickname: string; leave_request_count: number }>>({});
         const tabs = ref([
-            { title: '待审核', status: 1, count: 0 },
-            { title: '请假中', status: 2, leave_status: 1, count: 0 },
-            { title: '已结束', status: 2, leave_status: 2, count: 0 },
-            { title: '未通过', status: 3, count: 0 },
+            { title: '待审核', status: 1, count: 0, is_cancel: 0 },
+            { title: '请假中', status: 2, leave_status: 1, count: 0, is_cancel: 0 },
+            { title: '已结束', status: 2, leave_status: 2, count: 0, is_cancel: 0 },
+            { title: '未通过', status: 3, count: 0, is_cancel: 0 },
+            { title: '已撤销', status: undefined, count: 0, is_cancel: 1 },
         ]);
         const getLeaveRecordCount = async () => {
             for (let i = 0; i < tabs.value.length; i++) {
                 const item = tabs.value[i];
-                const { data } = await api.getLeaveRecord({ status: item.status, leave_status: item.leave_status });
+                // is_cancel: 0, // 是否撤销;0-否,1-是
+                const { data } = await api.getLeaveRecord({ status: item.status, leave_status: item.leave_status, is_cancel: item.is_cancel });
                 item.count = data?.paginate?.total;
             }
         };
@@ -35,6 +38,19 @@ export default defineComponent(
         };
         getParentInfo();
         getLeaveRecordCount();
+
+        const revocation = (data: any) => {
+            showConfirmDialog({
+                title: '确认撤销?',
+                message: '是否确认撤销请假',
+            }).then(async () => {
+                const { id } = data;
+                const res = await api.leaveApprovalOrderCancel({ id });
+                if (res.code === 200) showSuccessToast({ message: '撤销成功' });
+                getLeaveRecordCount();
+                $HomeList.value.init();
+            });
+        };
         return () => (
             <section class='home'>
                 <div class='home-header'>
@@ -71,7 +87,14 @@ export default defineComponent(
                     <GupoTabs v-model:active={active.value} line-width={20} line-height={4}>
                         {tabs.value.map(item => (
                             <GupoTab title={`${item.title}(${item.count})`} name={item.title} key={item.title}>
-                                <HomeList status={item.status} leaveStatus={item.leave_status} onUpdateCount={() => getLeaveRecordCount()} />
+                                <HomeList
+                                    ref={$HomeList}
+                                    status={item.status}
+                                    leaveStatus={item.leave_status}
+                                    isCancel={item.is_cancel}
+                                    onUpdateCount={() => getLeaveRecordCount()}
+                                    onRevocation={data => revocation(data)}
+                                />
                             </GupoTab>
                         ))}
                     </GupoTabs>

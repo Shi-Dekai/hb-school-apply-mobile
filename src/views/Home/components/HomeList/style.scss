@@ -37,6 +37,12 @@
                     color: #fe9e30;
                 }
             }
+
+            &-icon {
+                position: absolute;
+                left: 82%;
+                font-size: 3em;
+            }
         }
 
         &-main {
@@ -58,6 +64,17 @@
                     font-weight: 400;
                     color: #1c1c1c;
                 }
+            }
+
+            &-buttons {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 44px;
+                margin-top: 14px;
+                font-weight: 500;
+                color: $colorMaster;
+                border-top: 1px solid #dddddd;
             }
         }
 
