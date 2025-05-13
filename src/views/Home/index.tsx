@@ -68,7 +68,7 @@ export default defineComponent(
                         onClick={() => {
                             showConfirmDialog({
                                 title: '解除绑定',
-                                message: '您是否确认解除当前就读学生的关联信息确认后已关联的所有学生信息将解除',
+                                message: '您是否确认解除当前就读学生的关联信息，确认后已关联的所有学生信息将解除',
                             }).then(() => {
                                 showLoadingToast();
                                 setTimeout(() => {
