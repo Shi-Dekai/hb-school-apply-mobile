@@ -66,15 +66,17 @@ export default defineComponent(
                                     </div>
                                 )}
                             </div>
-                            <div
-                                class='homeListItem-main-buttons'
-                                onClick={e => {
-                                    e.stopPropagation();
-                                    context.emit('revocation', item);
-                                }}
-                            >
-                                撤销请假
-                            </div>
+                            {item.is_cancel === 0 && (
+                                <div
+                                    class='homeListItem-main-buttons'
+                                    onClick={e => {
+                                        e.stopPropagation();
+                                        context.emit('revocation', item);
+                                    }}
+                                >
+                                    撤销请假
+                                </div>
+                            )}
                         </section>
                     )}
                     ref={$list}
