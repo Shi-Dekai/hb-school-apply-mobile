@@ -66,7 +66,7 @@ export default defineComponent(
                                     </div>
                                 )}
                             </div>
-                            {item.is_cancel === 0 && item.status === 3 && (
+                            {item.is_cancel === 0 && item.status === 1 && (
                                 <div
                                     class='homeListItem-main-buttons'
                                     onClick={e => {
