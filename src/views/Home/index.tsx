@@ -73,6 +73,7 @@ export default defineComponent(
                                 showLoadingToast();
                                 setTimeout(() => {
                                     storeUser.clearStudentInfo();
+                                    storeUser.clearAuth();
                                     showSuccessToast('解绑成功');
                                     router.replace({ name: 'BindAccount' });
                                 }, 1000);
