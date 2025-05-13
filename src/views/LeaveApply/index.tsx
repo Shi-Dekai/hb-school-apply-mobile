@@ -293,7 +293,7 @@ export default defineComponent(
                                     {{
                                         input: () => (
                                             <div>
-                                                <p class={'g-text-[#ddd]'}>非必传，可待医院开具后补充</p>
+                                                {/*<p class={'g-text-[#ddd]'}>非必传，可待医院开具后补充</p>*/}
                                                 <GupoUploader
                                                     v-model:modelValue={fileList.value}
                                                     after-read={(file: File) => afterRead(file)}
