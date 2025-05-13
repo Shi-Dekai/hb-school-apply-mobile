@@ -22,7 +22,7 @@ export default defineComponent(
             { title: '请假中', status: 2, leave_status: 1, count: 0, is_cancel: 0 },
             { title: '已结束', status: 2, leave_status: 2, count: 0, is_cancel: 0 },
             { title: '未通过', status: 3, count: 0, is_cancel: 0 },
-            { title: '已撤销', status: undefined, count: 0, is_cancel: 1 },
+            { title: '已作废', status: undefined, count: 0, is_cancel: 1 },
         ]);
         const getLeaveRecordCount = async () => {
             for (let i = 0; i < tabs.value.length; i++) {
