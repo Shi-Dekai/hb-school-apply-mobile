@@ -28,11 +28,13 @@ export default defineComponent(
                                     <span>{item.student.gender}</span>
                                     <span class={'g-ml-[8px]'}>{item.student.age}岁</span>
                                 </div>
-                                {item.status === AUDIT_STATUS.LEAVEING && (
-                                    <div class='homeListItem-header-right'>
-                                        <span class={'countDown'}>{item.remaining_time_str}</span>
-                                    </div>
-                                )}
+                                {item.status === AUDIT_STATUS.LEAVEING &&
+                                    item.leave_status !==
+                                        LEAVE_STATUS.FINISHED(
+                                            <div class='homeListItem-header-right'>
+                                                <span class={'countDown'}>{item.remaining_time_str}</span>
+                                            </div>
+                                        )}
                             </div>
                             <div class='homeListItem-main'>
                                 <div class='homeListItem-main-row'>
