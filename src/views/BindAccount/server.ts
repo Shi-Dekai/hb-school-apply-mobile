@@ -4,6 +4,7 @@ export interface BindAccount {
     phone: string;
     student_name: string;
     student_id_card_no: string;
+    student_other_id_number: string;
 }
 
 export const checkPhone = (params: { phone: string }) =>

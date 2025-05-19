@@ -24,6 +24,10 @@ export const useStoreUser = defineStore('user', () => {
         studentInfo.value = _studentInfo;
     };
 
+    const clearStudentInfo = () => {
+        studentInfo.value = undefined;
+    };
+
     return {
         token,
         userInfo,
@@ -32,5 +36,6 @@ export const useStoreUser = defineStore('user', () => {
         setUserInfo,
         clearAuth,
         setStudentInfo,
+        clearStudentInfo,
     };
 });
