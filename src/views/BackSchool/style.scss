@@ -1,0 +1,45 @@
+.studentManage {
+    &-header {
+        .suspendClasses {
+            &-top {
+                display: flex;
+                gap: $space3;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 $space4 calc($space2 + 2px);
+                color: #c1c4cc;
+                background: #ffffff;
+
+                &-time {
+                    display: flex;
+                    flex: 1;
+                    align-items: center;
+                    justify-content: center;
+                    padding: $space2;
+                    border: 1px solid #dcdfe6;
+                    border-radius: $space1;
+
+                    .icon {
+                        margin-right: $space2;
+                        font-size: $space4;
+                    }
+                }
+
+                &-schoolName {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: $space2;
+                    border: 1px solid #dcdfe6;
+                    border-radius: $space1;
+
+                    .name {
+                        width: 7em;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                    }
+                }
+            }
+        }
+    }
+}

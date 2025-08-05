@@ -9,6 +9,7 @@ import { IconCustom } from 'gupo-icons-vue3';
 import { showConfirmDialog } from 'vant';
 import { useStoreUser } from '@src/store/modules/user';
 import { showLoadingToast, showSuccessToast } from '@src/utils/toast';
+import BackSchool from '@src/views/BackSchool';
 
 export default defineComponent(
     () => {
@@ -85,22 +86,29 @@ export default defineComponent(
                     </div>
                 </div>
                 <div class='home-main'>
-                    <GupoTabs v-model:active={active.value} line-width={20} line-height={4}>
-                        {tabs.value.map(item => (
-                            <GupoTab title={`${item.title}(${item.count})`} name={item.title} key={item.title}>
-                                <HomeList
-                                    ref={$HomeList}
-                                    status={item.status}
-                                    leaveStatus={item.leave_status}
-                                    isCancel={item.is_cancel}
-                                    onUpdateCount={() => getLeaveRecordCount()}
-                                    onRevocation={data => revocation(data)}
-                                />
-                            </GupoTab>
-                        ))}
+                    <GupoTabs line-width={20} line-height={4}>
+                        <GupoTab title={'请假管理'} name={'leave'}>
+                            <GupoTabs v-model:active={active.value} line-width={20} line-height={4}>
+                                {tabs.value.map(item => (
+                                    <GupoTab title={`${item.title}(${item.count})`} name={item.title} key={item.title}>
+                                        <HomeList
+                                            ref={$HomeList}
+                                            status={item.status}
+                                            leaveStatus={item.leave_status}
+                                            isCancel={item.is_cancel}
+                                            onUpdateCount={() => getLeaveRecordCount()}
+                                            onRevocation={data => revocation(data)}
+                                        />
+                                    </GupoTab>
+                                ))}
+                            </GupoTabs>
+                            <BottomButton buttons={[{ text: '请假申请', onClick: () => router.push({ name: 'LeaveApply' }) }]} />
+                        </GupoTab>
+                        <GupoTab title={'返校管理'} name={'backSchool'}>
+                            <BackSchool />
+                        </GupoTab>
                     </GupoTabs>
                 </div>
-                <BottomButton buttons={[{ text: '请假申请', onClick: () => router.push({ name: 'LeaveApply' }) }]} />
             </section>
         );
     },
