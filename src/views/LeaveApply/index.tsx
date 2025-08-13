@@ -35,7 +35,10 @@ export default defineComponent(
         const diagnosed_diseases_names = computed(() => formData.value.diagnosed_diseases?.map(item => item.disease_name).join('、'));
         const getStudentList = async () => {
             const { data } = await api.getStudentList();
-            studentList.value = data.map(item => ({ ...item, base_info: item.name + ` (${item.gender_str}，${item.age}岁)` }));
+            studentList.value = data.map(item => ({
+                ...item,
+                base_info: item.name + ` (${item.gender_str}，${item.age}岁)-${item.school.name}-${item.grade.name}-${item.class.name}`,
+            }));
         };
         const getDiseasesList = async () => {
             const { data } = await api.getDiseasesList();
