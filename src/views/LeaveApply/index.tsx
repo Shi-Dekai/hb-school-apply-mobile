@@ -37,7 +37,7 @@ export default defineComponent(
             const { data } = await api.getStudentList();
             studentList.value = data.map(item => ({
                 ...item,
-                base_info: item.name + ` (${item.gender_str}，${item.age}岁)-${item.school.name}-${item.grade.name}-${item.class.name}`,
+                base_info: item.name + ` (${item.gender_str}，${item.age}岁)-${item.school.name}`,
             }));
         };
         const getDiseasesList = async () => {
