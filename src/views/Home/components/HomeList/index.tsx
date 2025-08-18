@@ -53,6 +53,12 @@ export default defineComponent(
                                     <label>请假类型：</label>
                                     <div>{item.leave_type_str}</div>
                                 </div>
+                                {item.resumption_cert?.status_definition && (
+                                    <div class='homeListItem-main-row'>
+                                        <label>复课证明：</label>
+                                        <div>{item.resumption_cert?.status_definition}</div>
+                                    </div>
+                                )}
                                 {props.leaveStatus === LEAVE_STATUS.FINISHED && (
                                     <div class='homeListItem-main-row'>
                                         <label>返校时间：</label>
