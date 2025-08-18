@@ -65,6 +65,9 @@ export default defineComponent(
                                         <div>{item.reject_reason}</div>
                                     </div>
                                 )}
+                                {props.leaveStatus === LEAVE_STATUS.ON_LEAVE && item.resumption_cert?.tips && (
+                                    <div class={'tips'}>{item.resumption_cert?.tips}</div>
+                                )}
                             </div>
                             {item.is_cancel === 0 && item.status === 1 && (
                                 <div

@@ -1,4 +1,5 @@
 import { request } from '@src/utils/request';
+import type { ResumptionCert } from '@src/views/BackSchool/server';
 
 export interface LeaveRecordItem {
     id: number;
@@ -20,6 +21,7 @@ export interface LeaveRecordItem {
     audited_at: string;
     audit_user: string;
     is_cancel: 0 | 1;
+    resumption_cert: ResumptionCert;
 }
 
 export interface LeaveAt {

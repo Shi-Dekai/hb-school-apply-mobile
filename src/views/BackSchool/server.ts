@@ -51,6 +51,7 @@ export interface ResumptionCert {
     status: number;
     status_definition: string;
     visit_url: string;
+    tips?: string;
 }
 
 export interface StudentMedicalCaseParams {

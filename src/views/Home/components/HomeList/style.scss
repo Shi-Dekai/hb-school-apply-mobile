@@ -92,4 +92,10 @@
             }
         }
     }
+
+    .tips {
+        margin-top: 10px;
+        font-size: $fontSizeTips;
+        color: $colorError;
+    }
 }
