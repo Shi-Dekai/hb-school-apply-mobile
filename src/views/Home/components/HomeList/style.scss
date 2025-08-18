@@ -1,5 +1,7 @@
 .homeList {
-    .globalList-main {
+    .globalList.van-pull-refresh .globalList-main {
+        padding-bottom: 82px;
+
         & > :not(& > :first-child) {
             margin-top: 10px;
         }
